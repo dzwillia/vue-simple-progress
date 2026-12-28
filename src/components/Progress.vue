@@ -73,9 +73,9 @@
     },
     computed: {
       pct() {
-        var pct = this.val/this.max*100
-        pct = pct.toFixed(2)
-        return Math.min(pct, this.max)
+        if (this.max <= 0) return 0
+        var pct = this.val / this.max * 100
+        return Number(Math.min(100, Math.max(0, pct)).toFixed(2))
       },
       size_px() {
         switch (this.size)
